@@ -1,0 +1,102 @@
+/* EFEITO RIPPLE */
+.yes {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 1.6rem;
+  background: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 1;
+ color:  #7B68EE;
+}
+
+.rippleyes {
+  position: absolute;
+  border-radius: 50%;
+  background: #7B68EE;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out, width 0.5s ease-out, height 0.5s ease-out;
+  width: 0px;
+  height: 0px;
+  opacity: 1;
+ z-index: -1;
+}
+
+
+.rippleyes.growyes {
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+   color: white;
+}
+
+.rippleyes.shrinkyes {
+  width: 0px;
+  height: 0px;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+.yes span{
+    color: #7B68EE;
+}
+.yes:hover span{
+    color: white;
+}
+
+
+/* yes1 */
+
+.yes1 {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 1.6rem;
+  background: #7B68EE;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 1;
+ color:  white;
+}
+
+.rippleyes1 {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out, width 0.5s ease-out, height 0.5s ease-out;
+  width: 0px;
+  height: 0px;
+  opacity: 1;
+ z-index: -1;
+}
+
+
+.rippleyes1.growyes1 {
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+   color: #7B68EE;
+}
+
+.rippleyes1.shrinkyes1 {
+  width: 0px;
+  height: 0px;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+.yes1 span{
+  color: white;
+}
+.yes1:hover span{
+       color: #7B68EE;
+}
+

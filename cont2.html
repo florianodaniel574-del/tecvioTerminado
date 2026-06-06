@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter on View - a</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.i {
+  height: 100vh;
+}
+
+.fx-counter-wrap {
+  display: flex;
+  gap: 80px;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0;
+  flex-wrap: wrap;
+}
+
+.fx-counter {
+  text-align: center;
+}
+
+.fx-number {
+  font-size: 60px;
+  font-weight: bold;
+}
+
+.fx-label {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<section class="i"></section>
+
+<section class="fx-counter-wrap" id="counterSection">
+
+  <div class="fx-counter">
+    <div class="fx-number" data-fx-target="24">0</div>
+    <div class="fx-label">Years Helping Business</div>
+  </div>
+
+  <div class="fx-counter">
+    <div class="fx-number" data-fx-target="250">0</div>
+    <div class="fx-label">Working Employees</div>
+  </div>
+
+
+
+  <div class="fx-counter">
+    <div class="fx-number" data-fx-target="4500">0</div>
+    <div class="fx-label">Complete Projects</div>
+  </div>
+    <div class="fx-counter">
+    <div class="fx-number" data-fx-target="3000">0</div>
+    <div class="fx-label">Happy Customers</div>
+  </div>
+
+</section>
+
+<script>
+(() => {
+  const section = document.querySelector("#counterSection");
+  const counters = document.querySelectorAll(".fx-number");
+
+  let hasStarted = false;
+  const duration = 3000;
+
+  const animate = (el, end) => {
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      el.textContent = Math.floor(progress * end);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = end;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    const entry = entries[0];
+
+    if (entry.isIntersecting && !hasStarted) {
+      hasStarted = true;
+
+      counters.forEach(el => {
+        const target = Number(el.dataset.fxTarget);
+        animate(el, target);
+      });
+
+      observer.disconnect();
+    }
+  }, {
+    threshold: 0.5
+  });
+
+  observer.observe(section);
+})();
+</script>
+
+</body>
+</html>

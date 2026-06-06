@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+.portfolio{
+    background-color: white;
+}
+
+.buttons {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  padding: 10px 15px;
+  color: black;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  border-radius: 5px;
+}
+
+button.active {
+  background: rgba(0, 60, 255, 0.961);
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2rem 6rem;
+  gap: 1.2rem;
+}
+
+.card {
+  /* height: 350px; */
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.card img{
+    width: 100%;
+   border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+
+
+/* esconder com animação */
+.card.hide {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* remove do grid */
+.card.none {
+  display: none;
+}
+
+
+
+
+
+  
+
+.portfolio-transicao{
+    position: absolute;
+    background-color: white;
+   right: 10px;
+   left: 10px;
+   bottom: 15px;
+   border-radius: 6px;
+   height: 80px;
+   display: flex;
+   overflow: hidden;
+   bottom: 7px;
+   opacity: 0;
+  
+}
+.card:hover .portfolio-transicao{
+     transition: 0.5s;
+    bottom: 10%;
+    transform: translateY(10%);
+    opacity: 1;
+}
+
+.portfolio-esquerda{
+    padding: 15px;
+    flex: 2;
+  transform: translateX(-100px);
+  transition-delay: 0.8s;
+   transition: 0.4s;
+}
+.portfolio-esquerda .pa{
+    font-size: 18px;
+    font-weight: 600;
+    color: #1976D2;
+
+     transform: translateX(-100px);
+     transition-delay: 0.7s;
+     transition: 0.3s;
+}
+.portfolio-esquerda .pb{
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1976D2;
+
+      transform: translateX(100px);
+    transition-delay: 0.7s;
+    transition: 0.3s;
+}
+
+.portfolio-direita{
+    flex: 0.4;
+    background-color: #1976D2;
+
+     transform: translateX(100px);
+    transition-delay: 0.8s;
+    transition: 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+}
+.card:hover .portfolio-direita , .card:hover .portfolio-esquerda{
+    transform: translateX(0);
+    opacity: 1;
+}
+
+ .card:hover .portfolio-esquerda .pa , .card:hover .portfolio-esquerda .pb{
+    transform: translateX(0);
+    opacity: 1;
+}
+
+
+@media  (max-width:900px) {
+    .grid{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width:600px) {
+    .grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+  .testimonial-wrapper {
+    padding: 40px 1.5rem;
+  }
+
+  .buttons{
+  display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+}
+.buttons button{
+flex: 0 0 calc(27% - 20px);
+}
+
+}
+
+
+    </style>
+</head>
+<body>
+    
+<section  class="portfolio">
+ 
+
+  <div class="buttons">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="branding">Branding</button>
+    <button data-filter="app">Application</button>
+    <button data-filter="web">Web Design</button>
+    <button data-filter="photo">Photography</button>
+  </div>
+
+  <div class="grid">
+
+    <div class="card branding">
+    <img src="assets/img/IMAGENS/portfolio-1.jpg" alt="">
+
+      <div class="portfolio-transicao">
+                            <div class="portfolio-esquerda">
+                                <div class="pa">App Store | Social Media</div>
+                                <div class="pb">Creative Web Design</div>
+                            </div>
+                            <div class="portfolio-direita">
+                                <img src="assets/img/icon/move-right.png" alt="">
+                            </div>
+                        </div>
+    </div>
+
+    <div class="card photo">
+    <img src="assets/img/IMAGENS/portfolio-2.jpg" alt="">
+
+         <div class="portfolio-transicao">
+                            <div class="portfolio-esquerda">
+                                <div class="pa">App Store | Social Media</div>
+                                <div class="pb">Creative Web Design</div>
+                            </div>
+                            <div class="portfolio-direita">
+                                <img src="assets/img/icon/move-right.png" alt="">
+                            </div>
+                        </div>
+                        
+
+    </div>
+
+    <div class="card branding web">
+       <img src="assets/img/IMAGENS/portfolio-3.jpg" alt="">
+
+        <div class="portfolio-transicao">
+                            <div class="portfolio-esquerda">
+                                <div class="pa">App Store | Social Media</div>
+                                <div class="pb">Creative Web Design</div>
+                            </div>
+                            <div class="portfolio-direita">
+                                <img src="assets/img/icon/move-right.png" alt="">
+                            </div>
+                        </div>
+    </div>
+
+    <div class="card web">
+      <img src="assets/img/IMAGENS/portfolio-4.jpg" alt="">
+
+       <div class="portfolio-transicao">
+                            <div class="portfolio-esquerda">
+                                <div class="pa">App Store | Social Media</div>
+                                <div class="pb">Creative Web Design</div>
+                            </div>
+                            <div class="portfolio-direita">
+                                <img src="assets/img/icon/move-right.png" alt="">
+                            </div>
+                        </div>
+    </div>
+
+    <div class="card app">
+      <img src="assets/img/IMAGENS/portfolio-5.jpg" alt="">
+
+       <div class="portfolio-transicao">
+                            <div class="portfolio-esquerda">
+                                <div class="pa">App Store | Social Media</div>
+                                <div class="pb">Creative Web Design</div>
+                            </div>
+                            <div class="portfolio-direita">
+                                <img src="assets/img/icon/move-right.png" alt="">
+                            </div>
+                        </div>
+    </div>
+
+    <div class="card app photo">
+       <img src="assets/img/IMAGENS/portfolio-6.jpg" alt="">
+
+        <div class="portfolio-transicao">
+                            <div class="portfolio-esquerda">
+                                <div class="pa">App Store | Social Media</div>
+                                <div class="pb">Creative Web Design</div>
+                            </div>
+                            <div class="portfolio-direita">
+                                <img src="assets/img/icon/move-right.png" alt="">
+                            </div>
+                        </div>
+    </div>
+
+  </div>
+
+
+</section>
+
+
+
+
+    <script>
+
+            const buttons = document.querySelectorAll("button");
+const cards = document.querySelectorAll(".card");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const filter = btn.dataset.filter;
+
+    cards.forEach(card => {
+
+      if (filter === "all") {
+        show(card);
+        return;
+      }
+
+      if (card.classList.contains(filter)) {
+        show(card);
+      } else {
+        hide(card);
+      }
+
+    });
+  });
+});
+
+function hide(card) {
+  card.classList.add("hide");
+
+  setTimeout(() => {
+    card.classList.add("none");
+  }, 250);
+}
+
+function show(card) {
+  card.classList.remove("none");
+
+  // força animação sempre
+  card.offsetHeight;
+
+  card.classList.remove("hide");
+}
+    </script>
+</body>
+</html>

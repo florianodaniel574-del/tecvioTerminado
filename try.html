@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Observer</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .spacer {
+      height: 100vh;
+      background: #111;
+    }
+
+    .fx-counter-section {
+      padding: 80px 0;
+      background: #f5f5f5;
+    }
+
+    .fx-counter-wrap {
+      display: flex;
+      gap: 80px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .fx-counter {
+      text-align: center;
+    }
+
+    .fx-number {
+      font-size: 60px;
+      font-weight: bold;
+    }
+
+    .fx-label {
+      margin-top: 8px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="spacer"></div>
+
+<section class="fx-counter-section">
+  <div class="fx-counter-wrap">
+    <div class="fx-counter">
+      <div class="fx-number" data-fx-target="24">0</div>
+      <div class="fx-label">Até 24</div>
+    </div>
+
+    <div class="fx-counter">
+      <div class="fx-number" data-fx-target="3000">0</div>
+      <div class="fx-label">Até 3000</div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<script>
+(() => {
+  const section = document.querySelector('.fx-counter-section');
+  const counters = section.querySelectorAll('.fx-number');
+
+  let hasAnimated = false;
+  const duration = 3000;
+
+  const animate = (el, end) => {
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      el.textContent = Math.floor(progress * end);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = end;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    const entry = entries[0];
+
+    if (entry.isIntersecting && !hasAnimated) {
+      hasAnimated = true;
+
+      counters.forEach(el => {
+        const target = Number(el.dataset.fxTarget);
+        animate(el, target);
+      });
+
+      observer.disconnect();
+    }
+  }, {
+    threshold: 0.4
+  });
+
+  observer.observe(section);
+})();
+</script>
+
+</body>
+</html>
